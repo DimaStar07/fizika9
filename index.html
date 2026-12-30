@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Физика 9: формулы и тренажёр</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}main{max-width:960px;margin:0 auto;padding:18px}button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:8px 14px}button:hover{border-color:#B8471C;color:#B8471C}input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}h2{font-size:20px;margin:24px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.fcard{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:12px 14px}
+.fcard b{color:#17697F}.fcard .f{font-size:15px;margin:3px 0;font-family:ui-monospace,Consolas,monospace}
+.qcard{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
+.q{font-size:15px;margin-bottom:8px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.unit{color:#5b6b73;font-size:14px}.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
+.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}</style></head>
+<body><header><h1>Физика 9: формулы и тренажёр</h1><div class="sub">Шесть блоков формул + 10 задач с числовой проверкой. Все ответы пересчитаны.</div></header>
+<main>
+<h2>Формулы</h2><div class="grid" id="forms"></div>
+<h2>Тренажёр</h2><div class="score">Решено: <b id="done">0</b> из 10</div><div id="tasks"></div>
+</main>
+<script>
+var F=[["Равноускоренное движение","v = v₀ + at","s = v₀t + at²/2","a = (v − v₀)/t"],["Свободное падение","v = gt","h = gt²/2","g ≈ 9,8 м/с² (считаем 10)"],["Второй закон Ньютона","F = ma","a = F/m","единица силы — ньютон"],["Импульс","p = mv","J = F·t = Δp","импульс Conservation: Σp = const"],["Работа и мощность","A = F·s·cos α","N = A/t","джоуль, ватт"],["Плотность и давление","ρ = m/V","p = F/S","Па = Н/м²"]];
+var fe=document.getElementById('forms');
+F.forEach(function(f){var d=document.createElement('div');d.className='fcard';d.innerHTML='<b>'+f[0]+'</b>'+f.slice(1).map(function(x){return '<div class="f">'+x+'</div>';}).join('');fe.appendChild(d);});
+var T=[{"q":"Тело начинает движение из состояния покоя с ускорением 2 м/с². Какая скорость через 5 с?","a":10,"u":"м/с","sol":"v = v₀ + at = 0 + 2·5 = 10 м/с."},{"q":"Та же задача: какой путь пройден за эти 5 секунд?","a":25,"u":"м","sol":"s = at²/2 = 2·25/2 = 25 м."},{"q":"Автомобиль движется со скоростью 20 м/с и тормозит с ускорением 4 м/с². Какой тормозной путь?","a":50,"u":"м","sol":"s = v₀²/(2a) = 400/8 = 50 м."},{"q":"На тело массой 5 кг действует сила 15 Н. Найдите ускорение.","a":3,"u":"м/с²","sol":"a = F/m = 15/5 = 3 м/с²."},{"q":"Импульс тела массой 2 кг, движущегося со скоростью 3 м/с?","a":6,"u":"кг·м/с","sol":"p = mv = 2·3 = 6 кг·м/с."},{"q":"Сила 10 Н перемещает тело на 4 м по её направлению. Работа?","a":40,"u":"Дж","sol":"A = Fs = 10·4 = 40 Дж."},{"q":"Тело падает freely с высоты 45 м (g = 10). Время падения?","a":3,"u":"с","sol":"h = gt²/2 → t = √(2h/g) = √9 = 3 с."},{"q":"Плотность тела: масса 200 г, объём 250 см³. Плотность в г/см³?","a":0.8,"u":"г/см³","sol":"ρ = m/V = 200/250 = 0,8 г/см³."},{"q":"Давление тела на опору: сила 600 Н, площадь 2 м².","a":300,"u":"Па","sol":"p = F/S = 600/2 = 300 Па."},{"q":"Работа 600 Дж совершена за 4 с. Мощность?","a":150,"u":"Вт","sol":"N = A/t = 600/4 = 150 Вт."}];
+var done=0;
+var te=document.getElementById('tasks');
+T.forEach(function(t,i){
+ var d=document.createElement('div');d.className='qcard';
+ d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><span class="unit">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
+ var inp=d.querySelector('input'),fb=d.querySelector('.fb'),btns=d.querySelectorAll('button');
+ btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.innerHTML='Введи число.';fb.classList.add('show');return;}
+  if(Math.abs(v-t.a)<1e-6){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;document.getElementById('done').textContent=done;}
+  else{fb.innerHTML='<span class="bad">Неверно.</span> Правильный ответ: '+t.a+' '+t.u+'. '+t.sol;}
+  fb.classList.add('show');};
+ btns[1].onclick=function(){fb.innerHTML='<b>Решение.</b> '+t.sol;fb.classList.add('show');};
+ te.appendChild(d);
+});
+</script></body></html>

@@ -1,47 +1,69 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Физика 9: формулы и тренажёр</title><style>*{box-sizing:border-box}
-body{margin:0;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0a0e1a;color:#e2e8f0;min-height:100vh}
-header{padding:44px 20px 26px;text-align:center;background:radial-gradient(ellipse at 50% -20%,rgba(59,130,246,.18),transparent 60%),radial-gradient(ellipse at 80% 0,rgba(139,92,246,.12),transparent 50%);border-bottom:1px solid rgba(139,92,246,.25)}
-h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px);background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.sub{color:#94a3b8;font-size:15px}
-main{max-width:960px;margin:0 auto;padding:18px}
-h2{font-size:22px;margin:28px 0 12px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-button{font:inherit;cursor:pointer;border:1px solid #2a3550;background:#0f1524;color:#e2e8f0;border-radius:10px;padding:8px 14px;transition:all .2s ease}
-button:hover{border-color:#3b82f6;color:#fff;transform:translateY(-2px);box-shadow:0 6px 18px rgba(59,130,246,.25)}
-input{font:inherit;padding:8px 12px;border:1px solid #2a3550;border-radius:10px;background:#0f1524;color:#e2e8f0}
-input:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.fcard{background:#141b2d;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px 16px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease}
-.fcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(139,92,246,.2)}
-.fcard b{color:#8b5cf6}.fcard .f{font-size:15px;margin:3px 0;font-family:ui-monospace,Consolas,monospace;color:#60a5fa}
-.qcard{background:#141b2d;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease}
-.qcard:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(59,130,246,.18)}
-.q{font-size:15px;margin-bottom:8px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.unit{color:#94a3b8;font-size:14px}
-.fb{font-size:14px;margin-top:8px;display:none;background:#0f1524;border:1px solid #2a3550;border-radius:8px;padding:10px 12px}.fb.show{display:block;animation:fadein .3s ease}
-@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.ok{color:#34d399;font-weight:600}.bad{color:#f87171;font-weight:600}
-.score{font-size:14px;color:#94a3b8;margin:6px 0 12px}.score b{color:#e2e8f0}</style></head>
-<body><header><h1>🎓 Физика 9: формулы и тренажёр</h1><div class="sub">Шесть блоков формул + 10 задач с числовой проверкой. Все ответы пересчитаны.</div></header>
-<main>
-<h2>📐 Формулы</h2><div class="grid" id="forms"></div>
-<h2>🏋️ Тренажёр</h2><div class="score">Решено: <b id="done">0</b> из 10</div><div id="tasks"></div>
-</main>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Физика 9 — тренажёр</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
+header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+main{max-width:940px;margin:0 auto;padding:18px}
+h2{font-size:20px;margin:24px 0 10px;color:#17697F}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
+button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}
+.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#17697F;margin:4px 0}
+.n{font-size:13px;color:#5b6b73}
+.q{font-size:15px;margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
+.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
+.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}
+.bar{height:8px;background:#E4E0D6;border-radius:4px;margin:8px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:#2E7D5B;width:0%;transition:width .3s}</style></head>
+<body><header><h1>Физика 9 класс</h1><div class="sub">Механика, теплота, электричество, оптика — теория и 18 задач.</div></header>
+<main><div class="tabs" id="tabs"></div><div id="content"></div></main>
 <script>
-var F=[["Равноускоренное движение","v = v₀ + at","s = v₀t + at²/2","a = (v − v₀)/t"],["Свободное падение","v = gt","h = gt²/2","g ≈ 9,8 м/с² (считаем 10)"],["Второй закон Ньютона","F = ma","a = F/m","единица силы — ньютон"],["Импульс","p = mv","J = F·t = Δp","импульс Conservation: Σp = const"],["Работа и мощность","A = F·s·cos α","N = A/t","джоуль, ватт"],["Плотность и давление","ρ = m/V","p = F/S","Па = Н/м²"]];
-var fe=document.getElementById('forms');
-F.forEach(function(f){var d=document.createElement('div');d.className='fcard';d.innerHTML='<b>'+f[0]+'</b>'+f.slice(1).map(function(x){return '<div class="f">'+x+'</div>';}).join('');fe.appendChild(d);});
-var T=[{"q":"Тело начинает движение из состояния покоя с ускорением 2 м/с². Какая скорость через 5 с?","a":10,"u":"м/с","sol":"v = v₀ + at = 0 + 2·5 = 10 м/с."},{"q":"Та же задача: какой путь пройден за эти 5 секунд?","a":25,"u":"м","sol":"s = at²/2 = 2·25/2 = 25 м."},{"q":"Автомобиль движется со скоростью 20 м/с и тормозит с ускорением 4 м/с². Какой тормозной путь?","a":50,"u":"м","sol":"s = v₀²/(2a) = 400/8 = 50 м."},{"q":"На тело массой 5 кг действует сила 15 Н. Найдите ускорение.","a":3,"u":"м/с²","sol":"a = F/m = 15/5 = 3 м/с²."},{"q":"Импульс тела массой 2 кг, движущегося со скоростью 3 м/с?","a":6,"u":"кг·м/с","sol":"p = mv = 2·3 = 6 кг·м/с."},{"q":"Сила 10 Н перемещает тело на 4 м по её направлению. Работа?","a":40,"u":"Дж","sol":"A = Fs = 10·4 = 40 Дж."},{"q":"Тело падает freely с высоты 45 м (g = 10). Время падения?","a":3,"u":"с","sol":"h = gt²/2 → t = √(2h/g) = √9 = 3 с."},{"q":"Плотность тела: масса 200 г, объём 250 см³. Плотность в г/см³?","a":0.8,"u":"г/см³","sol":"ρ = m/V = 200/250 = 0,8 г/см³."},{"q":"Давление тела на опору: сила 600 Н, площадь 2 м².","a":300,"u":"Па","sol":"p = F/S = 600/2 = 300 Па."},{"q":"Работа 600 Дж совершена за 4 с. Мощность?","a":150,"u":"Вт","sol":"N = A/t = 600/4 = 150 Вт."}];
-var done=0;
-var te=document.getElementById('tasks');
-T.forEach(function(t,i){
- var d=document.createElement('div');d.className='qcard';
- d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><span class="unit">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
- var inp=d.querySelector('input'),fb=d.querySelector('.fb'),btns=d.querySelectorAll('button');
- btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.innerHTML='Введи число.';fb.classList.add('show');return;}
-  if(Math.abs(v-t.a)<1e-6){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;document.getElementById('done').textContent=done;}
-  else{fb.innerHTML='<span class="bad">Неверно.</span> Правильный ответ: '+t.a+' '+t.u+'. '+t.sol;}
-  fb.classList.add('show');};
- btns[1].onclick=function(){fb.innerHTML='<b>Решение.</b> '+t.sol;fb.classList.add('show');};
- te.appendChild(d);
-});
-</script></body></html>
+var tabs=document.getElementById('tabs'),content=document.getElementById('content');
+var tabsData=['Теория','Задачи'];var cur=0;
+function renderTabs(){tabs.innerHTML='';tabsData.forEach(function(n,i){var b=document.createElement('button');b.textContent=n;b.className=(i===cur?'on':'');b.onclick=function(){cur=i;render();};tabs.appendChild(b);});}
+function render(){renderTabs();var c=content;c.innerHTML='';
+ if(cur===0){var d=document.createElement('div');d.innerHTML='<h2>Главные формулы курса</h2>';
+  d.innerHTML+='<div class="card"><b>Механика</b><div class="f">s = vt, v = v₀ + at, F = ma</div><div class="n">Равномерное и равноускоренное движение, второй закон Ньютона.</div></div>';
+  d.innerHTML+='<div class="card"><b>Законы Ньютона</b><div class="n">1: инерция. 2: F = ma. 3: действие = противодействие.</div></div>';
+  d.innerHTML+='<div class="card"><b>Импульс</b><div class="f">p = mv</div><div class="n">Закон сохранения импульса в замкнутой системе.</div></div>';
+  d.innerHTML+='<div class="card"><b>Работа и мощность</b><div class="f">A = Fs, N = A/t</div></div>';
+  d.innerHTML+='<div class="card"><b>Теплота</b><div class="f">Q = cmΔt, Q = λm, Q = Lm</div><div class="n">Нагревание, плавление, парообразование.</div></div>';
+  d.innerHTML+='<div class="card"><b>Электричество</b><div class="f">I = U/R, P = UI, A = UIt</div><div class="n">Закон Ома, мощность, работа тока.</div></div>';
+  d.innerHTML+='<div class="card"><b>Оптика</b><div class="n">Отражение: угол падения = угол отражения. Преломление: закон Снелла. Линзы: 1/F = 1/d + 1/f.</div></div>';
+  c.appendChild(d);}
+ else{var d=document.createElement('div');d.innerHTML='<h2>18 задач</h2>';
+  d.innerHTML+='<div class="bar"><i id="pbar"></i></div><div class="score">Решено: <b id="done">0</b> из 18</div>';
+  var T=[
+   {q:'Путь 90 км за 1,5 ч. Скорость?',a:60,u:'км/ч',sol:'v = 90/1,5 = 60 км/ч.'},
+   {q:'Тело массой 4 кг, ускорение 3 м/с². Сила?',a:12,u:'Н',sol:'F = ma = 12 Н.'},
+   {q:'Импульс тела 2 кг при v = 5 м/с?',a:10,u:'кг·м/с',sol:'p = mv = 10.'},
+   {q:'Работа силы 30 Н на пути 6 м?',a:180,u:'Дж',sol:'A = Fs = 180 Дж.'},
+   {q:'Мощность 100 Вт за 5 с. Работа?',a:500,u:'Дж',sol:'A = Nt = 500 Дж.'},
+   {q:'Вода 2 кг нагрелась на 15 °C. Теплота? (c=4200)',a:126000,u:'Дж',sol:'Q = cmΔt = 2·4200·15 = 126000 Дж.'},
+   {q:'Расплавить 2 кг льда? (λ=3,4·10⁵)',a:680000,u:'Дж',sol:'Q = λm = 6,8·10⁵ Дж.'},
+   {q:'U = 20 В, R = 5 Ом. Ток?',a:4,u:'А',sol:'I = U/R = 4 А.'},
+   {q:'Мощность при U = 10 В, I = 3 А?',a:30,u:'Вт',sol:'P = UI = 30 Вт.'},
+   {q:'Работа тока за 2 мин при I = 2 А, U = 6 В?',a:1440,u:'Дж',sol:'A = UIt = 6·2·120 = 1440 Дж.'},
+   {q:'Угол падения 35°. Отражение?',a:35,u:'°',sol:'Равен падению.'},
+   {q:'F = 15 см, d = 30 см. Изображение?',a:30,u:'см',sol:'1/f = 1/15−1/30 = 1/30 → 30 см.'},
+   {q:'Давление 200 Н на 0,4 м²?',a:500,u:'Па',sol:'p = F/S = 500 Па.'},
+   {q:'Плотность 800 кг/м³, объём 3 м³. Масса?',a:2400,u:'кг',sol:'m = ρV = 2400 кг.'},
+   {q:'Архимедова сила для 0,02 м³ в воде?',a:200,u:'Н',sol:'F_A = 1000·10·0,02 = 200 Н.'},
+   {q:'v₀ = 12 м/с, a = 3 м/с², t = 4 с. Путь?',a:72,u:'м',sol:'s = 12·4 + 3·16/2 = 48+24 = 72 м.'},
+   {q:'Свободное падение 4 с (g=10). Высота?',a:80,u:'м',sol:'h = gt²/2 = 10·16/2 = 80 м.'},
+   {q:'КПД 60%, затраты 500 Дж. Полезно?',a:300,u:'Дж',sol:'A = 0,6·500 = 300 Дж.'}
+  ];
+  var done=0;
+  T.forEach(function(t,i){var x=document.createElement('div');x.className='card';
+   x.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="9"><span style="color:#5b6b73;font-size:14px">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
+   var inp=x.querySelector('input'),fb=x.querySelector('.fb'),btns=x.querySelectorAll('button');
+   btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.textContent='Введи число.';fb.classList.add('show');return;}
+    if(Math.abs(v-t.a)<Math.max(0.05,Math.abs(t.a)*0.02)){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;document.getElementById('done').textContent=done;document.getElementById('pbar').style.width=(done/18*100)+'%';}
+    else{fb.innerHTML='<span class="bad">Неверно.</span> Правильный ответ: '+t.a+' '+t.u+'. '+t.sol;}
+    fb.classList.add('show');};
+   btns[1].onclick=function(){fb.innerHTML='<b>Решение.</b> '+t.sol;fb.classList.add('show');};
+   d.appendChild(x);});
+  c.appendChild(d);}
+}
+render();
+<\/script></body></html>
